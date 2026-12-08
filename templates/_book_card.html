@@ -1,0 +1,15 @@
+{% macro card(b, note=None) %}
+<div class="card">
+  <a class="title" href="{{ url_for('book', book_id=b.Id) }}">{{ b.Title }}</a>
+  <div class="muted">{{ b.Author }} · {{ b.Genre }}</div>
+  <div class="rating">{% if b.Avg %}★ {{ b.Avg }} ({{ b.Cnt }}){% else %}Нет оценок{% endif %}</div>
+  {% if note %}<div class="note">{{ note }}</div>{% endif %}
+  <div class="price">{{ b.Price|money }}</div>
+  {% if b.Stock > 0 %}
+  <form method="post" action="{{ url_for('cart_add', book_id=b.Id) }}">
+    <input type="hidden" name="back" value="{{ request.full_path if request.query_string else request.path }}">
+    <button class="btn small">В корзину</button>
+  </form>
+  {% else %}<div class="muted">Нет в наличии</div>{% endif %}
+</div>
+{% endmacro %}

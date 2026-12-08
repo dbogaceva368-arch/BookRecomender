@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Книга{% endblock %}
+{% block content %}
+<h1>{% if edit %}Изменение книги{% else %}Новая книга{% endif %}</h1>
+<form method="post" class="form">
+  <label>Название *</label><input type="text" name="Title" value="{{ b.Title or '' }}" required>
+  <label>Автор *</label>
+  <select name="AuthorId">{% for a in authors %}<option value="{{ a.Id }}" {% if b.AuthorId == a.Id %}selected{% endif %}>{{ a.FullName }}</option>{% endfor %}</select>
+  <label>Жанр *</label>
+  <select name="GenreId">{% for g in genres %}<option value="{{ g.Id }}" {% if b.GenreId == g.Id %}selected{% endif %}>{{ g.Name }}</option>{% endfor %}</select>
+  <label>Издательство</label><input type="text" name="Publisher" value="{{ b.Publisher or '' }}">
+  <label>Год издания</label><input type="text" name="PublicationYear" value="{{ b.PublicationYear or '' }}">
+  <label>ISBN</label><input type="text" name="Isbn" value="{{ b.Isbn or '' }}">
+  <label>Цена, руб. *</label><input type="text" name="Price" value="{{ b.Price if b.Price is not none else '' }}" required>
+  <label>Остаток на складе *</label><input type="text" name="Stock" value="{{ b.Stock if b.Stock is not none else 0 }}" required>
+  <label>Описание</label><textarea name="Description" rows="5">{{ b.Description or '' }}</textarea>
+  <div><button class="btn">Сохранить</button> <a class="btn gray" href="{{ url_for('manager_books') }}">Отмена</a></div>
+</form>
+{% endblock %}

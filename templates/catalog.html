@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from '_book_card.html' import card %}
+{% block title %}Каталог{% endblock %}
+{% block content %}
+<h1>Каталог книг</h1>
+<form class="filters" method="get">
+  <input type="text" name="q" value="{{ q }}" placeholder="Название или автор">
+  <select name="genre">
+    <option value="">Все жанры</option>
+    {% for g in genres %}<option value="{{ g.Id }}" {% if genre == g.Id|string %}selected{% endif %}>{{ g.Name }}</option>{% endfor %}
+  </select>
+  <button class="btn">Найти</button>
+</form>
+<div class="grid">
+  {% for b in books %}{{ card(b) }}{% else %}<p>Ничего не найдено.</p>{% endfor %}
+</div>
+{% endblock %}

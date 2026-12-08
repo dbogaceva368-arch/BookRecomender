@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Пользователи{% endblock %}
+{% block content %}
+<h1>Пользователи</h1>
+<form method="post" class="form inline-form">
+  <label>ФИО</label><input type="text" name="name" required>
+  <label>Электронная почта</label><input type="email" name="email" required>
+  <label>Пароль</label><input type="password" name="password" required>
+  <label>Роль</label>
+  <select name="role">{% for k, v in ROLE_NAMES.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+  <button class="btn">Создать пользователя</button>
+</form>
+<table class="tbl">
+  <tr><th>№</th><th>ФИО</th><th>Почта</th><th>Роль</th><th>Регистрация</th><th></th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.Id }}</td><td>{{ r.FullName }}</td><td>{{ r.Email }}</td>
+    <td><form method="post" action="{{ url_for('user_role', uid=r.Id) }}" class="inline">
+      <select name="role">{% for k, v in ROLE_NAMES.items() %}<option value="{{ k }}" {% if k == r.Role %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+      <button class="btn small">Изменить</button></form></td>
+    <td>{{ r.RegistrationDate|dt }}</td>
+    <td><form method="post" action="{{ url_for('user_delete', uid=r.Id) }}" onsubmit="return confirm('Удалить пользователя?');">
+      <button class="btn small danger">Удалить</button></form></td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

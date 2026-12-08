@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% from '_book_card.html' import card %}
+{% block content %}
+<h1>{% if personal %}Рекомендуем вам{% else %}Популярные книги{% endif %}</h1>
+{% if not user %}<p class="muted">Войдите в систему, чтобы получать персональные рекомендации.</p>
+{% elif not personal and user.Role == 'Customer' %}<p class="muted">Оценивайте книги и совершайте покупки: после этого подборка станет персональной.</p>{% endif %}
+<div class="grid">
+  {% for b, why in recs %}{{ card(b, why) }}{% else %}<p>Книг пока нет.</p>{% endfor %}
+</div>
+{% endblock %}

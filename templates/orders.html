@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Мои заказы{% endblock %}
+{% block content %}
+<h1>Мои заказы</h1>
+{% for o in orders %}
+<div class="box">
+  <b>Заказ №{{ o.Id }}</b> от {{ o.OrderDate|dt }} · статус: <b>{{ o.Status }}</b> · сумма: {{ o.TotalAmount|money }}
+  <ul>{% for it in o["items"] %}<li><a href="{{ url_for('book', book_id=it.BookId) }}">{{ it.Title }}</a> — {{ it.Quantity }} × {{ it.UnitPrice|money }}</li>{% endfor %}</ul>
+</div>
+{% else %}<p>У вас пока нет заказов.</p>{% endfor %}
+{% endblock %}

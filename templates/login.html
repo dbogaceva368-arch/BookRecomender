@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h1>Вход в систему</h1>
+<form method="post" class="form">
+  <label>Электронная почта</label><input type="email" name="email" required autofocus>
+  <label>Пароль</label><input type="password" name="password" required>
+  <button class="btn">Войти</button>
+</form>
+<p class="muted">Нет учетной записи? <a href="{{ url_for('register') }}">Зарегистрироваться</a></p>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% from '_book_card.html' import card %}
+{% block title %}{{ b.Title }}{% endblock %}
+{% block content %}
+<h1>{{ b.Title }}</h1>
+<div class="detail">
+  <p><b>Автор:</b> {{ b.Author }}<br><b>Жанр:</b> {{ b.Genre }}<br>
+  {% if b.Publisher %}<b>Издательство:</b> {{ b.Publisher }}{% if b.PublicationYear %}, {{ b.PublicationYear }}{% endif %}<br>{% endif %}
+  {% if b.Isbn %}<b>ISBN:</b> {{ b.Isbn }}<br>{% endif %}
+  <b>Рейтинг:</b> {% if b.Avg %}★ {{ b.Avg }} (оценок: {{ b.Cnt }}){% else %}пока нет оценок{% endif %}</p>
+  <p>{{ b.Description or '' }}</p>
+  <p class="price big">{{ b.Price|money }}
+    {% if b.Stock > 0 %}<span class="muted">· в наличии: {{ b.Stock }}</span>{% else %}<span class="muted">· нет в наличии</span>{% endif %}</p>
+  {% if b.Stock > 0 %}
+  <form method="post" action="{{ url_for('cart_add', book_id=b.Id) }}" class="inline">
+    <button class="btn">Добавить в корзину</button></form>
+  {% endif %}
+  {% if user %}
+  <form method="post" action="{{ url_for('rate', book_id=b.Id) }}" class="inline rate">
+    <label>Ваша оценка:</label>
+    <select name="value">
+      {% for v in range(5, 0, -1) %}<option value="{{ v }}" {% if my == v %}selected{% endif %}>{{ v }}</option>{% endfor %}
+    </select>
+    <button class="btn small">Сохранить</button>
+    {% if my %}<span class="muted">(сейчас: {{ my }})</span>{% endif %}
+  </form>
+  {% else %}<p class="muted"><a href="{{ url_for('login', next=request.path) }}">Войдите</a>, чтобы оценить книгу.</p>{% endif %}
+</div>
+<h2>Похожие книги</h2>
+{% if not calculated %}<p class="muted">Показаны книги того же жанра (сходство книг еще не рассчитано).</p>{% endif %}
+<div class="grid">
+  {% for s in similar %}{{ card(s) }}{% else %}<p>Нет данных.</p>{% endfor %}
+</div>
+{% endblock %}

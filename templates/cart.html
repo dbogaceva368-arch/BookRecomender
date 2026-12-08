@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+<h1>Корзина</h1>
+{% if items %}
+<table class="tbl">
+  <tr><th>Книга</th><th>Цена</th><th>Кол-во</th><th>Сумма</th><th></th></tr>
+  {% for i in items %}
+  <tr><td><a href="{{ url_for('book', book_id=i.Id) }}">{{ i.Title }}</a><div class="muted">{{ i.Author }}</div></td>
+      <td>{{ i.Price|money }}</td><td>{{ i.Qty }}</td><td>{{ i.Sum|money }}</td>
+      <td><form method="post" action="{{ url_for('cart_remove', book_id=i.Id) }}"><button class="btn small danger">Убрать</button></form></td></tr>
+  {% endfor %}
+  <tr><td colspan="3"><b>Итого</b></td><td colspan="2"><b>{{ total|money }}</b></td></tr>
+</table>
+<form method="post" action="{{ url_for('checkout') }}"><button class="btn">Оформить заказ</button></form>
+{% else %}<p>Корзина пуста. <a href="{{ url_for('catalog') }}">Перейти в каталог</a></p>{% endif %}
+{% endblock %}

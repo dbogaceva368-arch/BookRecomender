@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Изменение: {{ cfg.title }}</h1>
+<form method="post" class="form">
+  {% for f, label, req in cfg.fields %}
+  <label>{{ label }}{% if req %} *{% endif %}</label><input type="text" name="{{ f }}" value="{{ row[f] or '' }}" {% if req %}required{% endif %}>
+  {% endfor %}
+  <div><button class="btn">Сохранить</button> <a class="btn gray" href="{{ url_for('manager_dict', kind=kind) }}">Отмена</a></div>
+</form>
+{% endblock %}

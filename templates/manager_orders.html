@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Заказы{% endblock %}
+{% block content %}
+<h1>Заказы</h1>
+<table class="tbl">
+  <tr><th>№</th><th>Дата</th><th>Покупатель</th><th>Состав</th><th>Сумма</th><th>Статус</th></tr>
+  {% for o in orders %}
+  <tr><td>{{ o.Id }}</td><td>{{ o.OrderDate|dt }}</td><td>{{ o.FullName }}</td>
+    <td>{% for it in o["items"] %}{{ it.Title }} × {{ it.Quantity }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+    <td>{{ o.TotalAmount|money }}</td>
+    <td>{% if o.Status == 'Отменен' %}Отменен{% else %}
+      <form method="post" action="{{ url_for('order_status', oid=o.Id) }}" class="inline">
+        <select name="status">{% for s in STATUSES %}<option {% if s == o.Status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+        <button class="btn small">Сохранить</button></form>{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

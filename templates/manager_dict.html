@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ cfg.title }}{% endblock %}
+{% block content %}
+<h1>{{ cfg.title }}</h1>
+<form method="post" class="form inline-form">
+  {% for f, label, req in cfg.fields %}
+  <label>{{ label }}{% if req %} *{% endif %}</label><input type="text" name="{{ f }}" {% if req %}required{% endif %}>
+  {% endfor %}
+  <button class="btn">Добавить</button>
+</form>
+<table class="tbl">
+  <tr><th>№</th>{% for f, label, req in cfg.fields %}<th>{{ label }}</th>{% endfor %}<th></th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.Id }}</td>{% for f, label, req in cfg.fields %}<td>{{ r[f] or '' }}</td>{% endfor %}
+    <td class="act"><a class="btn small" href="{{ url_for('dict_edit', kind=kind, rid=r.Id) }}">Изменить</a>
+      <form method="post" action="{{ url_for('dict_delete', kind=kind, rid=r.Id) }}" onsubmit="return confirm('Удалить запись?');">
+        <button class="btn small danger">Удалить</button></form></td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

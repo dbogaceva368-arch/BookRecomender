@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Рекомендации{% endblock %}
+{% block content %}
+<h1>Рекомендательная система</h1>
+<div class="box">
+  <p>Сохранено пар похожих книг: <b>{{ count }}</b>.</p>
+  <form method="post" class="inline"><input type="hidden" name="action" value="recalc"><button class="btn">Пересчитать рекомендации</button></form>
+  <form method="post" class="inline"><input type="hidden" name="action" value="evaluate"><button class="btn gray">Оценить качество</button></form>
+</div>
+{% if metrics %}
+<h2>Качество рекомендаций (k = {{ metrics.k }}, пользователей в проверке: {{ metrics.users }})</h2>
+<table class="tbl narrow">
+  <tr><th>Метод</th><th>Precision@{{ metrics.k }}</th><th>Recall@{{ metrics.k }}</th></tr>
+  <tr><td>Гибридный метод</td><td>{{ '%.3f' % metrics.p_hybrid }}</td><td>{{ '%.3f' % metrics.r_hybrid }}</td></tr>
+  <tr><td>Популярные книги (для сравнения)</td><td>{{ '%.3f' % metrics.p_pop }}</td><td>{{ '%.3f' % metrics.r_pop }}</td></tr>
+</table>
+<p class="muted">Часть понравившихся книг каждого пользователя скрывается, сходство считается по оставшимся данным, затем проверяется, попали ли скрытые книги в список из {{ metrics.k }} рекомендаций.</p>
+{% endif %}
+{% endblock %}

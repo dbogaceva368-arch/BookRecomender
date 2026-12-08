@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Книжный магазин{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="{{ url_for('index') }}">Книжный магазин</a>
+    <nav>
+      <a href="{{ url_for('index') }}">Рекомендации</a>
+      <a href="{{ url_for('catalog') }}">Каталог</a>
+      <a href="{{ url_for('cart') }}">Корзина{% if cart_count %} ({{ cart_count }}){% endif %}</a>
+      {% if user %}<a href="{{ url_for('orders') }}">Мои заказы</a>{% endif %}
+      {% if user and user.Role in ('Manager', 'Admin') %}
+        <span class="sep">|</span>
+        <a href="{{ url_for('manager_books') }}">Книги</a>
+        <a href="{{ url_for('manager_dict', kind='authors') }}">Авторы</a>
+        <a href="{{ url_for('manager_dict', kind='genres') }}">Жанры</a>
+        <a href="{{ url_for('manager_orders') }}">Заказы</a>
+      {% endif %}
+      {% if user and user.Role == 'Admin' %}
+        <a href="{{ url_for('admin_users') }}">Пользователи</a>
+        <a href="{{ url_for('admin_rec') }}">Рекомендации (админ)</a>
+      {% endif %}
+    </nav>
+    <div class="who">
+      {% if user %}
+        <span>{{ user.FullName }} ({{ ROLE_NAMES[user.Role] }})</span>
+        <a href="{{ url_for('logout') }}">Выйти</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Войти</a>
+        <a href="{{ url_for('register') }}">Регистрация</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="wrap foot">Учебный проект: система рекомендаций для книжного интернет-магазина</footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Управление книгами{% endblock %}
+{% block content %}
+<h1>Книги</h1>
+<p><a class="btn" href="{{ url_for('book_form') }}">Добавить книгу</a></p>
+<table class="tbl">
+  <tr><th>№</th><th>Название</th><th>Автор</th><th>Жанр</th><th>Цена</th><th>Остаток</th><th></th></tr>
+  {% for b in books %}
+  <tr><td>{{ b.Id }}</td><td>{{ b.Title }}</td><td>{{ b.Author }}</td><td>{{ b.Genre }}</td><td>{{ b.Price|money }}</td><td>{{ b.Stock }}</td>
+    <td class="act"><a class="btn small" href="{{ url_for('book_form', book_id=b.Id) }}">Изменить</a>
+      <form method="post" action="{{ url_for('book_delete', book_id=b.Id) }}" onsubmit="return confirm('Удалить книгу «{{ b.Title|replace("'", "") }}»?');">
+        <button class="btn small danger">Удалить</button></form></td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
